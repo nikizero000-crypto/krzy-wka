@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krzyżówka — Hasło</title>
+<style>
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(180deg,#f8fafc,#eef2ff);
+}
+.container {
+  max-width: 900px;
+  width: 100%;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(16,24,40,0.08);
+}
+h1 {margin:0 0 8px;font-size:20px}
+p.lead {margin-top:0;color:#334155}
+.crossword {display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+.word {display:flex;gap:6px;align-items:center;}
+.clue {width:250px;font-size:14px;color:#0f172a}
+input.letter {
+  width:34px;height:38px;font-size:18px;text-align:center;border:1px solid #cbd5e1;border-radius:6px;background:white;
+}
+.highlight0 {border:2px solid #ef4444;background:#fee2e2 !important;} /* R */
+.highlight1 {border:2px solid #f97316;background:#ffedd5 !important;} /* O */
+.highlight2 {border:2px solid #eab308;background:#fef9c3 !important;} /* D */
+.highlight3 {border:2px solid #22c55e;background:#dcfce7 !important;} /* Z */
+.highlight4 {border:2px solid #06b6d4;background:#cffafe !important;} /* I */
+.highlight5 {border:2px solid #3b82f6;background:#dbeafe !important;} /* N */
+.highlight6 {border:2px solid #a855f7;background:#f3e8ff !important;} /* A */
+.controls {display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+input#final {padding:10px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:8px}
+button {padding:10px 14px;border-radius:6px;border:none;background:#6366f1;color:white;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Krzyżówka — 7 haseł</h1>
+<p class="lead">Wpisz słowa w odpowiednie pola. Ostateczne hasło wpisz poniżej.</p>
+
+<div class="crossword">
+  <!-- 1. rodzice -->
+  <div class="word">
+    <div class="clue">1. Dwójka ludzi, która jest z tobą od początku i zawsze będzie cię wspierać.</div>
+    <input class="letter highlight0" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+  </div>
+
+  <!-- 2. siostra -->
+  <div class="word">
+    <div class="clue">2. Kochana mimo, że wredna.</div>
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter highlight1" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+  </div>
+
+  <!-- 3. dom -->
+  <div class="word">
+    <div class="clue">3. Miejsce do którego zawsze możesz wrócić.</div>
+    <input class="letter highlight2" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+  </div>
+
+  <!-- 4. szwagier -->
+  <div class="word">
+    <div class="clue">4. Kocha twoją siostrę, ale też zawsze będzie dla ciebie wsparciem (szczególnie przy komputerach).</div>
+    <input class="letter" maxlength="1">
+    <input class="letter highlight3" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+  </div>
+
+  <!-- 5. milosc -->
+  <div class="word">
+    <div class="clue">5. Otacza cię i jest przekazywana tobie przez bliskich.</div>
+    <input class="letter" maxlength="1">
+    <input class="letter highlight4" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+  </div>
+
+  <!-- 6. dojrzewanie -->
+  <div class="word">
+    <div class="clue">6. W teorii skończy się wraz z zakończeniem dni nastoletnich.</div>
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter highlight5" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+  </div>
+
+  <!-- 7. Salma -->
+  <div class="word">
+    <div class="clue">7. Najlepsze zwierzę na świecie.</div>
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter" maxlength="1">
+    <input class="letter highlight6" maxlength="1">
+  </div>
+</div>
+
+<div class="controls">
+  <input id="final" placeholder="Wpisz ostateczne hasło" aria-label="final">
+  <button id="check">Sprawdź</button>
+</div>
+
+<script>
+// Automatyczne przechodzenie do następnego pola
+document.querySelectorAll('.letter').forEach((input, i, arr) => {
+  input.addEventListener('input', (e)=>{
+    if(input.value.length > 1) input.value = input.value.slice(-1);
+    if(input.value && i < arr.length-1) arr[i+1].focus();
+  });
+  input.addEventListener('keydown', (e)=>{
+    if(e.key === 'Backspace' && !input.value && i > 0) arr[i-1].focus();
+  });
+});
+
+// Sprawdzenie ostatecznego hasła
+document.getElementById('check').addEventListener('click', ()=>{
+  const val = document.getElementById('final').value.trim().toLowerCase();
+  if(val === 'rodzina'){
+    window.location.href = 'nazwa_email.html'; // przenosi do drugiej strony
+  } else {
+    alert('Hasło niepoprawne!');
+  }
+});
+</script>
+</body>
+</html>
